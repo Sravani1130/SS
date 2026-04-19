@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Letter</title>
+
+    <!-- 📱 IMPORTANT FOR MOBILE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #ffdde1, #ee9ca7);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: rgba(255, 77, 136, 0.9);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .container {
+            margin-top: 40px;
+            padding: 10px;
+        }
+
+        h2 {
+            color: white;
+        }
+
+        /* AUDIO */
+        .audio-box {
+            margin-top: 10px;
+        }
+
+        audio {
+            width: 90%;
+            max-width: 300px;
+        }
+
+        .letter-box {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background: pink;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* HEARTS */
+        .hearts::before,
+        .hearts::after {
+            content: "💖 💕 💗 💓 💞";
+            position: absolute;
+            width: 100%;
+            animation: float 10s linear infinite;
+            font-size: 20px;
+        }
+
+        .hearts::after {
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-10vh); }
+        }
+
+        /* 📱 MOBILE */
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 20px;
+            }
+
+            .letter-box {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="memories.html">Memories</a>
+    <a href="letter.html">Letter</a>
+    <a href="gift.html">Gift</a>
+    <a href="journey.html">Journey</a>
+    <a href="surprise.html">Surprise</a>
+</nav>
+
+<div class="container">
+    <h2>💌 A Special Letter</h2>
+
+    <!-- AUDIO -->
+    <div class="audio-box">
+        <p style="color:white;">🎵 A special song for you mommy💕</p>
+        <audio controls autoplay loop>
+            <source src="WhatsApp Ptt 2026-04-19 at 8.16.16 AM.ogg" type="audio/ogg">
+        </audio>
+    </div>
+
+    <div class="letter-box">
+        <span id="text"></span><span class="cursor"></span>
+    </div>
+</div>
+
+<div class="hearts"></div>
+
+<script>
+const message = `Happy Birthday ❤️
+
+Happiest Birthday mommy❤️🎂
+
+Firstly, I LOVE YOU MOMMY and I don’t even know where to begin, because you mean so much more to me than words can ever express 💖. You are like a mother to me 👩‍👧💕. The way you care for me, guide me, and love me always makes me feel like your daughter 🥹❤️.
+
+You are not just like a best friend to me, you are also my mommy 💕—the one I can share everything with, the one who understands me without judging, and the one who always stays no matter what 🥹.
+
+In my present life, you are the one who is always standing by my side, holding me, guiding me 💖. No matter what happens, I feel safe knowing that you are there for me.
+
+Your love, your care, and your support mean everything to me ❤️. I feel so lucky and blessed to have you in my life, and I will always cherish you 💕.
+
+On your special day, I pray that you receive all the happiness, love, and success in the world 🌈✨.
+
+I hope you will reach your goals and I will always be there to support you until you achieve them 💖
+
+I LOVE YOU SO MUCH MY DEAR MOMMY ❤️❤️❤️`;
+
+let i = 0;
+function typeEffect() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeEffect, 35);
+    }
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>

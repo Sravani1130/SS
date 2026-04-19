@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday ❤️</title>
+
+    <!-- ✅ IMPORTANT FOR MOBILE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #ff9a9e, #fecfef);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: rgba(255, 77, 136, 0.9);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .container {
+            margin-top: 100px;
+            padding: 10px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            background: #ff4d88;
+            color: white;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff1a66;
+            transform: scale(1.1);
+        }
+
+        #messageBox {
+            margin-top: 30px;
+            font-size: 20px;
+            color: white;
+            opacity: 0;
+            transition: 1s;
+            white-space: pre-line;
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+
+        .fade-in.delay {
+            animation-delay: 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hearts::before,
+        .hearts::after {
+            position: absolute;
+            width: 100%;
+            animation: float 10s linear infinite;
+            font-size: 20px;
+        }
+
+        .hearts::after {
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-10vh); }
+        }
+
+        /* 📱 MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 22px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+
+            #messageBox {
+                font-size: 16px;
+            }
+
+            .btn {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="memories.html">Memories</a>
+    <a href="letter.html">Letter</a>
+    <a href="gift.html">Gift</a>
+    <a href="journey.html">Journey</a>
+    <a href="surprise.html">Surprise</a>
+</nav>
+
+<div class="container">
+    <h1 class="fade-in">❤️ <b>Happiest birthday mommy</b> ❤️</h1>
+    <p class="fade-in delay">I LOVE YOU FOREVER MOMMY💖</p>
+
+    <button class="btn" onclick="showMessage()">click me 💖</button>
+
+    <div id="messageBox"></div>
+</div>
+
+<div class="hearts"></div>
+
+<!-- 🎵 AUDIO -->
+<audio id="bgMusic" loop>
+    <source src="WhatsApp Ptt 2026-04-18 at 8.57.01 PM.ogg" type="audio/ogg">
+</audio>
+
+<script>
+function showMessage() {
+    const msg = `
+This song is dedicated to you my gurl 💖  
+once again happiest birthday mommy💖`;
+
+    const box = document.getElementById("messageBox");
+    box.innerHTML = msg;
+    box.style.opacity = "1";
+
+    document.getElementById("bgMusic").play();
+}
+</script>
+
+</body>
+</html>

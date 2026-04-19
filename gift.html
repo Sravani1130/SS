@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gifts</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            margin: 0;
+            background: linear-gradient(to right, #ff9a9e, #fecfef);
+        }
+
+        nav {
+            background: rgba(255, 77, 136, 0.9);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .container {
+            margin-top: 80px;
+        }
+
+        h2 {
+            color: white;
+        }
+
+        .gift-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .gift {
+            background: #ff4d88;
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gift:hover {
+            transform: scale(1.1);
+            background: #ff1a66;
+        }
+
+        .message {
+            display: none;
+            margin-top: 10px;
+            background: white;
+            color: #444;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        /* HEARTS */
+        .hearts::before,
+        .hearts::after {
+            content: "💖 💕 💗 💓 💞";
+            position: absolute;
+            width: 100%;
+            animation: float 10s linear infinite;
+            font-size: 22px;
+        }
+
+        .hearts::after {
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-10vh); }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="memories.html">Memories</a>
+    <a href="letter.html">Letter</a>
+    <a href="gift.html">Gift</a>
+    <a href="journey.html">Journey</a>
+    <a href="surprise.html">Surprise</a>
+</nav>
+
+<div class="container">
+    <h2>🎁 Gifts For You</h2>
+
+    <div class="gift-container">
+
+        <div>
+            <div class="gift" onclick="toggleMsg('msg1','audio1')">🎁 Gift 1</div>
+            <div class="message" id="msg1">💖 You are the most special person in my life.</div>
+        </div>
+
+        <div>
+            <div class="gift" onclick="toggleMsg('msg2','audio2')">🎁 Gift 2</div>
+            <div class="message" id="msg2">💕 Thank you for loving me like your daughter.</div>
+        </div>
+
+        <div>
+            <div class="gift" onclick="toggleMsg('msg3','audio3')">🎁 Gift 3</div>
+            <div class="message" id="msg3">❤️ I promise to always stay by your side...UYIREY❤️</div>
+        </div>
+
+    </div>
+</div>
+
+<div class="hearts"></div>
+
+<!-- 🎵 YOUR ORIGINAL AUDIO FILES -->
+<audio id="audio1">
+    <source src="WhatsApp Ptt 2026-04-19 at 9.41.12 AM.ogg" type="audio/ogg">
+</audio>
+
+<audio id="audio2">
+    <source src="WhatsApp Ptt 2026-04-19 at 2.55.52 PM.ogg" type="audio/ogg">
+</audio>
+
+<audio id="audio3">
+    <source src="WhatsApp Ptt 2026-04-19 at 2.58.11 PM.ogg" type="audio/ogg">
+</audio>
+
+<script>
+function toggleMsg(msgId, audioId) {
+
+    // Show message
+    let msg = document.getElementById(msgId);
+    msg.style.display = (msg.style.display === "block") ? "none" : "block";
+
+    // Stop all audios
+    document.querySelectorAll("audio").forEach(a => {
+        a.pause();
+        a.currentTime = 0;
+    });
+
+    // Play selected audio
+    let audio = document.getElementById(audioId);
+    audio.play().catch(() => {
+        alert("Tap again to play audio ❤️");
+    });
+}
+</script>
+
+</body>
+</html>
